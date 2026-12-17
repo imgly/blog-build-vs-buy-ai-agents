@@ -1,0 +1,9 @@
+{
+  "name": "output-checks",
+  "private": true,
+  "type": "module",
+  "description": "Exports the same test designs from all three builds and checks the files: checkPDFX, pdffonts, pdftotext.",
+  "dependencies": {
+    "@imgly/pdfx-exporter": "0.1.0"
+  }
+}

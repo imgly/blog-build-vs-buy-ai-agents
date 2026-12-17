@@ -1,0 +1,88 @@
+# Output checks, 2026-12-17
+
+## Composer export log
+pdfx: export threw: Input to `PDFDocument.embedFont` was a custom font, but no `fontkit` instance was found. You must register a `fontkit` instance with `PDFDocument.registerFontkit(...)` before embedding custom fonts.
+pdf: export threw: Input to `PDFDocument.embedFont` was a custom font, but no `fontkit` instance was found. You must register a `fontkit` instance with `PDFDocument.registerFontkit(...)` before embedding custom fonts.
+pdfx-builtin: export threw: WinAnsi cannot encode "م" (0x0645)
+pdfx-latin: wrote exports/composer.pdfx-latin.pdf
+raster: wrote exports/composer.raster.pdf
+
+## claude.pdf
+$ pdffonts
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+NotoSans-Regular-2000                CID TrueType      Identity-H       yes no  yes      6  0
+$ pdftotext -layout
+Spring Sale
+$ pdfimages -list
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+   1     0 image    1663   350  rgb     3   8  image  no         7  0   150   150 11.9K 0.7%
+   1     1 smask    1663   350  gray    1   8  image  no         7  0   150   150 10.6K 1.9%
+
+## claude.pdfx.pdf
+$ pdffonts
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+NotoSans-Regular-2000                CID TrueType      Identity-H       yes no  yes      6  0
+$ pdftotext -layout
+Spring Sale
+$ pdfimages -list
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+   1     0 image    1663   350  rgb     3   8  image  no         7  0   150   150 11.9K 0.7%
+   1     1 smask    1663   350  gray    1   8  image  no         7  0   150   150 10.6K 1.9%
+$ node scripts/check-pdfx.mjs
+claude.pdfx.pdf: 1 violation(s)
+  6.2.3 dest-profile-class: DestOutputProfile device class is "mntr"; PDF/X needs an output (printer) profile, class "prtr"
+
+## composer.pdfx-latin.pdf
+$ pdffonts
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+Helvetica                            Type 1            WinAnsi          no  no  no       4  0
+$ pdftotext -layout
+Spring Sale
+$ pdfimages -list
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+$ node scripts/check-pdfx.mjs
+composer.pdfx-latin.pdf: 13 violation(s)
+  6.1 header: PDF version 1.7 exceeds 1.6
+  6.2.2 output-intent: expected exactly one GTS_PDFX OutputIntent, found 0
+  6.3 version-key: XMP pdfxid:GTS_PDFXVersion is None, expected "PDF/X-4"
+  6.4 trapped: Info Trapped must be /True or /False
+  6.4 trapped: XMP pdf:Trapped is None, expected True or False
+  6.5 boxes: page has neither TrimBox nor ArtBox
+  6.6 id: trailer has no /ID of two strings
+  6.8 fonts-embedded: font "Helvetica" is not embedded
+  6.10 colour: DeviceRGB used in content; device colour must match the output intent
+  6.13 xmp-info-sync: Info Title "rtl-test" differs from XMP title None
+  6.13 xmp-info-sync: Info Producer "cursor-day-1 design editor" differs from XMP Producer None
+  6.13 xmp-info-sync: Info CreationDate "D:20261217142859Z" differs from XMP CreateDate None
+  6.13 xmp-info-sync: Info ModDate "D:20261217142859Z" differs from XMP ModifyDate None
+
+## composer.raster.pdf
+$ pdffonts
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+Helvetica                            Type 1            WinAnsi          no  no  no       5  0
+Helvetica-Bold                       Type 1            WinAnsi          no  no  no       6  0
+Helvetica-Oblique                    Type 1            WinAnsi          no  no  no       7  0
+Helvetica-BoldOblique                Type 1            WinAnsi          no  no  no       8  0
+Courier                              Type 1            WinAnsi          no  no  no       9  0
+Courier-Bold                         Type 1            WinAnsi          no  no  no      10  0
+Courier-Oblique                      Type 1            WinAnsi          no  no  no      11  0
+Courier-BoldOblique                  Type 1            WinAnsi          no  no  no      12  0
+Times-Roman                          Type 1            WinAnsi          no  no  no      13  0
+Times-Bold                           Type 1            WinAnsi          no  no  no      14  0
+Times-Italic                         Type 1            WinAnsi          no  no  no      15  0
+Times-BoldItalic                     Type 1            WinAnsi          no  no  no      16  0
+ZapfDingbats                         Type 1            ZapfDingbats     no  no  no      17  0
+Symbol                               Type 1            Symbol           no  no  no      18  0
+$ pdftotext -layout
+$ pdfimages -list
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+   1     0 image    1200   800  rgb     3   8  jpeg   no        19  0    96    96 34.1K 1.2%
+

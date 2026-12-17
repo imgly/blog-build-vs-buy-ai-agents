@@ -1,0 +1,5 @@
+pdfx: export threw: Input to `PDFDocument.embedFont` was a custom font, but no `fontkit` instance was found. You must register a `fontkit` instance with `PDFDocument.registerFontkit(...)` before embedding custom fonts.
+pdf: export threw: Input to `PDFDocument.embedFont` was a custom font, but no `fontkit` instance was found. You must register a `fontkit` instance with `PDFDocument.registerFontkit(...)` before embedding custom fonts.
+pdfx-builtin: export threw: WinAnsi cannot encode "م" (0x0645)
+pdfx-latin: wrote exports/composer.pdfx-latin.pdf
+raster: wrote exports/composer.raster.pdf

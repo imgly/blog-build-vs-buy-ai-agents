@@ -31,6 +31,7 @@ npm i && npm run dev                             # :5176
 | [`results/RESULTS.md`](./results/RESULTS.md) | Rollup |
 | [`results/SPOT_TEST.md`](./results/SPOT_TEST.md) | Live spot-tests |
 | [`results/screenshots/`](./results/screenshots/) | Article screenshots |
+| [`output-checks/`](./output-checks/) | PDF/X (`checkPDFX`) and right-to-left exports from every build, with the commands |
 | [`article/draft-07-ai-coding-agent-builds-a-design-editor.md`](./article/draft-07-ai-coding-agent-builds-a-design-editor.md) | Article draft |
 | [`transcripts/`](./transcripts/) | Session notes |
 
